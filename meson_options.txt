@@ -1,0 +1,6 @@
+option(
+  'driver-synaptics-00b7',
+  type    : 'boolean',
+  value   : true,
+  description : 'Build the Synaptics HP G6 (06CB:00B7) fingerprint driver',
+)
