@@ -1,0 +1,27 @@
+# 60-synaptics-00b7.rules
+#
+# udev rules for the Synaptics HP G6 fingerprint reader (06CB:00B7).
+#
+# This file:
+#   1. Tags the device as a fingerprint reader so that fprintd/libfprint
+#      can discover it.
+#   2. Sets the autosuspend delay to "never" (as recommended for devices
+#      that do not yet have a working driver) so that the device does not
+#      enter a state from which it cannot be woken.
+#   3. Sets group ownership to "plugdev" so that the device can be accessed
+#      by non-root users when a driver becomes available.
+#
+# Install:
+#   sudo cp 60-synaptics-00b7.rules /lib/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# NOTE: The driver is not yet functional. This file exists to ensure the
+# device is correctly enumerated and not suspended unexpectedly.
+
+ACTION=="add|change", SUBSYSTEM=="usb", \
+  ATTR{idVendor}=="06cb", ATTR{idProduct}=="00b7", \
+  ENV{ID_AUTOSUSPEND}="0", \
+  ENV{FINGERPRINT_READER}="1", \
+  TAG+="uaccess", \
+  GROUP="plugdev", \
+  MODE="0660"
